@@ -46,3 +46,7 @@ Centralizar y estandarizar la configuración base de un servidor Linux para simu
 
 ## 7. Capturas de pantalla y resultados
 *(Guardar las capturas en `capturas/` y enlazarlas aquí)*
+
+## Evidencia de cierre (Módulo 5.6 — Backups)
+- Respaldo verificado en `/var/backups/proyecto01/lab-linux-YYYY-MM-DD.tar.gz`.
+- Captura: ![Validación de backups](capturas/06-backups-validacion.png)
