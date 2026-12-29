@@ -8,7 +8,7 @@ Evitar conflictos con el Apache2 nativo del puerto `80` (Proyecto 01) y con `n8n
 
 ## 3. Arquitectura utilizada
 - Host: Linux Mint 22.3 Xfce con motor Docker (`dockerd`).
-- Orquestación: `docker-compose.yml` en `~/proyecto-apache-github` mapeando `8080:80` y volumen web.
+- Orquestación: `docker-compose.yml` en `~/proyecto-apache-github` mapeando `8080:80` y volumen `web/`.
 - Integración con portafolio: copia de `docker-compose.yml` y evidencias en `proyectos/02-infraestructura-docker/`.
 
 ## 4. Tecnologías
@@ -25,7 +25,10 @@ Evitar conflictos con el Apache2 nativo del puerto `80` (Proyecto 01) y con `n8n
 
 ## 6. Problemas encontrados y soluciones
 - `curl: (7) Failed to connect to localhost port 8080`: el contenedor estaba detenido al iniciar la sesión; se resolvió levantando el stack con `docker compose up -d`.
+- `no configuration file provided: not found`: se ejecutó `docker compose` desde `~/portafolio-tecnico` en lugar de `~/proyecto-apache-github`.
+- `curl: (2) no URL specified`: se ejecutó `curl -I` sin indicar `http://localhost:8080`.
 
 ## 7. Capturas de pantalla y resultados
-- Estado de carpeta y copia de `docker-compose.yml` verificados en `~/portafolio-tecnico/proyectos/02-infraestructura-docker/`.
-- Pendiente adjuntar captura de `docker compose ps` (`Up`) y `HTTP/1.1 200 OK` en `capturas/`.
+- Contenedor `nexotech_apache` (`httpd:2.4`) validado en estado `Up 15 minutes` mapeando `0.0.0.0:8080->80/tcp` y `[::]:8080->80/tcp`.
+- Respuesta HTTP validada con `HTTP/1.1 200 OK` (`Apache/2.4.71 (Unix)`).
+- Evidencia guardada en `capturas/Captura de pantalla_2026-12-29_15-15-38.png`.
