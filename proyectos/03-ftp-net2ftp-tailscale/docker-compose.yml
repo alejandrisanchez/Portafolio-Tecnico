@@ -1,0 +1,25 @@
+services:
+  vsftpd:
+    image: fauria/vsftpd
+    container_name: ftp_vsftpd
+    restart: unless-stopped
+    environment:
+      - FTP_USER=alumno
+      - FTP_PASS=Examen2026!
+      - PASV_ADDRESS=100.106.138.97
+      - PASV_MIN_PORT=21100
+      - PASV_MAX_PORT=21110
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    volumes:
+      - ./ftp-data:/home/vsftpd
+
+  net2ftp:
+    image: php:8.2-apache
+    container_name: ftp_net2ftp
+    restart: unless-stopped
+    ports:
+      - "8085:80"
+    volumes:
+      - ./net2ftp:/var/www/html
