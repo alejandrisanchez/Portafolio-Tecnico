@@ -31,3 +31,4 @@ Centralizar automatizaciones en un entorno autohospedado y liviano en Linux Mint
 - Contenedor `n8n` (`56c710954ad5`, `docker.n8n.io/n8nio/n8n:latest`) validado en estado `Up 19 hours` mapeando `5678->5678/tcp`.
 - Respuesta HTTP confirmada: `HTTP/1.1 200 OK` en `http://localhost:5678`.
 - Configuración copiada en `proyectos/04-automatizacion-n8n/docker-compose.yml` (respaldos previos conservados en `~/n8n-docker/`).
+- Evidencia visual guardada en `capturas/n8n.png` (95K).
